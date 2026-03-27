@@ -2,10 +2,10 @@
 from concurrent.futures import ThreadPoolExecutor
 import craigslistscraper as cs
 import time
+import json
 
 category = "sof"  # software/qa/dba/etc
-# query = "software | engineer | developer -camp -intern -career -technician -security"
-query = "software"
+query = "(software | engineer | developer) -camp -intern -technician -security -cyber"
 cities = [
     "sfbay",
     "newyork",
@@ -45,7 +45,10 @@ def worker_thread(search: cs.Search) -> None:
         print(f"Unable to fetch search at city {search.city} with status <{status}>.")
         return
 
-    print(f"Number of posts found at {search.city}: {len(search.ads)}")
+    if len(search.ads) > 0:
+        data = search.to_dict()
+        print(f"Number of posts found at {search.city}: {len(search.ads)}")
+        print(json.dumps(data, indent=4))
 
 
 with ThreadPoolExecutor(max_workers=max_workers) as executor:
