@@ -1,0 +1,15 @@
+[project]
+name = "craigslist-jobsearch"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "crazyoptimist", email = "me@crazyoptimist.net"},
+]
+dependencies = ["craigslistscraper>=1.1.2"]
+requires-python = "==3.12.*"
+readme = "README.md"
+license = {text = "MIT"}
+
+
+[tool.pdm]
+distribution = false
